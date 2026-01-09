@@ -1,0 +1,5 @@
+{
+  "name": "Core-Client",
+  "type": "baseline",
+  "packages": ["7zip", "chrome", "npp"]
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384">
+  <!-- Djoppie Bot Logo - Orange Robot -->
+  <defs>
+    <style>
+      .djoppie-orange { fill: #E07B28; }
+    </style>
+  </defs>
+
+  <!-- Outer circle -->
+  <circle cx="192" cy="192" r="180" fill="none" stroke="#E07B28" stroke-width="24"/>
+
+  <!-- Inner circle -->
+  <circle cx="192" cy="192" r="130" fill="none" stroke="#E07B28" stroke-width="20"/>
+
+  <!-- Robot head/face -->
+  <rect x="122" y="140" width="140" height="80" rx="40" fill="#E07B28"/>
+
+  <!-- Left ear/headphone -->
+  <rect x="82" y="160" width="30" height="40" rx="15" fill="#E07B28"/>
+
+  <!-- Right ear/headphone -->
+  <rect x="272" y="160" width="30" height="40" rx="15" fill="#E07B28"/>
+
+  <!-- Left eye -->
+  <circle cx="160" cy="180" r="18" fill="white"/>
+
+  <!-- Right eye -->
+  <circle cx="224" cy="180" r="18" fill="white"/>
+</svg>

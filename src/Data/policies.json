@@ -1,0 +1,179 @@
+{
+  "policies": [
+    {
+      "id": "POL-SEC-001",
+      "name": "Windows Defender Configuration",
+      "category": "Security",
+      "description": "Enforces Windows Defender antivirus settings and real-time protection",
+      "priority": "High",
+      "enabled": true,
+      "appliesTo": {
+        "computerGroups": ["All-Workstations", "IT-Department"],
+        "excludedComputers": []
+      },
+      "settings": {
+        "realTimeProtection": "Enabled",
+        "cloudProtection": "Enabled",
+        "automaticSampleSubmission": "Enabled",
+        "scanSchedule": "Daily at 02:00"
+      },
+      "compliance": {
+        "required": true,
+        "enforcementLevel": "Mandatory"
+      },
+      "lastModified": "2026-01-05",
+      "modifiedBy": "admin@diepenbeek.be"
+    },
+    {
+      "id": "POL-SW-002",
+      "name": "Software Installation Restrictions",
+      "category": "Software Restriction",
+      "description": "Controls which software can be installed on endpoints",
+      "priority": "Medium",
+      "enabled": true,
+      "appliesTo": {
+        "computerGroups": ["Standard-Users"],
+        "excludedComputers": ["IT-Admin-PCs"]
+      },
+      "settings": {
+        "allowedPublishers": ["Microsoft Corporation", "Gemeente Diepenbeek"],
+        "blockedApplications": ["torrent", "cryptocurrency"],
+        "requireAdminApproval": true
+      },
+      "compliance": {
+        "required": true,
+        "enforcementLevel": "Advisory"
+      },
+      "lastModified": "2026-01-03",
+      "modifiedBy": "admin@diepenbeek.be"
+    },
+    {
+      "id": "POL-USR-003",
+      "name": "User Account Control Settings",
+      "category": "User Configuration",
+      "description": "Configures UAC behavior and elevation prompts",
+      "priority": "High",
+      "enabled": true,
+      "appliesTo": {
+        "computerGroups": ["All-Workstations"],
+        "excludedComputers": []
+      },
+      "settings": {
+        "consentPromptBehavior": "Prompt for credentials",
+        "enableInstallerDetection": true,
+        "validateAdminApproval": true
+      },
+      "compliance": {
+        "required": true,
+        "enforcementLevel": "Mandatory"
+      },
+      "lastModified": "2026-01-09",
+      "modifiedBy": "security@diepenbeek.be"
+    },
+    {
+      "id": "POL-NET-004",
+      "name": "Network Access Control",
+      "category": "Network Configuration",
+      "description": "Defines network access policies and firewall rules",
+      "priority": "High",
+      "enabled": true,
+      "appliesTo": {
+        "computerGroups": ["All-Workstations", "Laptops"],
+        "excludedComputers": []
+      },
+      "settings": {
+        "firewallEnabled": true,
+        "blockInboundByDefault": true,
+        "allowedPorts": [80, 443, 3389],
+        "vpnRequired": "On external networks"
+      },
+      "compliance": {
+        "required": true,
+        "enforcementLevel": "Mandatory"
+      },
+      "lastModified": "2026-01-07",
+      "modifiedBy": "network@diepenbeek.be"
+    },
+    {
+      "id": "POL-PWR-005",
+      "name": "Power Management Policy",
+      "category": "System Configuration",
+      "description": "Configures power settings for energy efficiency",
+      "priority": "Low",
+      "enabled": true,
+      "appliesTo": {
+        "computerGroups": ["Desktops"],
+        "excludedComputers": ["Server-Systems"]
+      },
+      "settings": {
+        "sleepAfterMinutes": 30,
+        "displayOffMinutes": 15,
+        "hibernateEnabled": false,
+        "fastStartup": true
+      },
+      "compliance": {
+        "required": false,
+        "enforcementLevel": "Advisory"
+      },
+      "lastModified": "2025-12-20",
+      "modifiedBy": "admin@diepenbeek.be"
+    },
+    {
+      "id": "POL-UPD-006",
+      "name": "Windows Update Configuration",
+      "category": "Update Management",
+      "description": "Manages Windows Update behavior and deployment schedules",
+      "priority": "High",
+      "enabled": true,
+      "appliesTo": {
+        "computerGroups": ["All-Workstations"],
+        "excludedComputers": []
+      },
+      "settings": {
+        "automaticUpdates": "Enabled",
+        "updateSchedule": "Tuesday at 03:00",
+        "deferFeatureUpdates": "30 days",
+        "deferQualityUpdates": "7 days",
+        "allowAutomaticRestart": false
+      },
+      "compliance": {
+        "required": true,
+        "enforcementLevel": "Mandatory"
+      },
+      "lastModified": "2026-01-09",
+      "modifiedBy": "admin@diepenbeek.be"
+    }
+  ],
+  "computerGroups": [
+    {
+      "name": "All-Workstations",
+      "description": "All managed workstation computers",
+      "memberCount": 150,
+      "type": "Static"
+    },
+    {
+      "name": "IT-Department",
+      "description": "IT department workstations",
+      "memberCount": 12,
+      "type": "Static"
+    },
+    {
+      "name": "Standard-Users",
+      "description": "Standard user workstations",
+      "memberCount": 130,
+      "type": "Static"
+    },
+    {
+      "name": "Laptops",
+      "description": "Mobile laptop devices",
+      "memberCount": 45,
+      "type": "Dynamic"
+    },
+    {
+      "name": "Desktops",
+      "description": "Desktop workstations",
+      "memberCount": 105,
+      "type": "Dynamic"
+    }
+  ]
+}

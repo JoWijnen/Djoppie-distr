@@ -1,0 +1,5 @@
+{
+  "name": "Laptop-Client",
+  "type": "addon",
+  "packages": ["pwsh7"]
+}
