@@ -1,0 +1,5 @@
+{
+  "name": "IT-Tools",
+  "type": "addon",
+  "packages": ["vscode", "git", "pwsh7"]
+}

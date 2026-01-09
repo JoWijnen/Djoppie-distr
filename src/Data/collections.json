@@ -1,0 +1,62 @@
+{
+  "IT-Tools-Suite": {
+    "name": "IT-Tools-Suite",
+    "description": "IT administration and development tools bundle",
+    "category": "Professional",
+    "packages": ["vscode", "git", "pwsh7"],
+    "usedByProfiles": ["IT-Tools"],
+    "version": "1.0.0",
+    "lastUpdated": "2026-01-09",
+    "metadata": {
+      "owner": "IT Department",
+      "supportContact": "it@diepenbeek.be",
+      "approvalStatus": "Approved",
+      "deploymentPriority": "Medium"
+    }
+  },
+  "Office-Suite": {
+    "name": "Office-Suite",
+    "description": "Standard office productivity applications",
+    "category": "Standard",
+    "packages": ["7zip", "chrome", "npp"],
+    "usedByProfiles": ["Core-Client"],
+    "version": "1.2.0",
+    "lastUpdated": "2026-01-05",
+    "metadata": {
+      "owner": "IT Department",
+      "supportContact": "it@diepenbeek.be",
+      "approvalStatus": "Approved",
+      "deploymentPriority": "High"
+    }
+  },
+  "Developer-Workstation": {
+    "name": "Developer-Workstation",
+    "description": "Complete development environment for software developers",
+    "category": "Specialized",
+    "packages": ["vscode", "git", "pwsh7", "chrome"],
+    "usedByProfiles": [],
+    "version": "2.1.0",
+    "lastUpdated": "2026-01-08",
+    "metadata": {
+      "owner": "Development Team",
+      "supportContact": "dev@diepenbeek.be",
+      "approvalStatus": "Approved",
+      "deploymentPriority": "Medium"
+    }
+  },
+  "Security-Tools": {
+    "name": "Security-Tools",
+    "description": "Security and compliance monitoring tools",
+    "category": "Security",
+    "packages": [],
+    "usedByProfiles": [],
+    "version": "1.0.0",
+    "lastUpdated": "2026-01-09",
+    "metadata": {
+      "owner": "Security Team",
+      "supportContact": "security@diepenbeek.be",
+      "approvalStatus": "Pending",
+      "deploymentPriority": "High"
+    }
+  }
+}

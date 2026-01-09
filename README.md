@@ -55,10 +55,9 @@ De browser opent automatisch op <http://localhost:8080>
 - 💻 Software inventaris per toestel
 - 🎨 Moderne, gebruiksvriendelijke interface
 - 🐾 Djoppie-style design met vriendelijke kleuren
-- NIEUW -
-- 📋 Bulk Operations - meerdere computers tegelijk beheren
-- 📊 Real-time Monitoring - automatische status updates
-- 💾 Export/Import - data exporteren naar CSV/JSON
+- **✨ NIEUW:** 📋 Bulk Operations - meerdere computers tegelijk beheren
+- **✨ NIEUW:** 📊 Real-time Monitoring - automatische status updates
+- **✨ NIEUW:** 💾 Export/Import - data exporteren naar CSV/JSON
 
 **Andere poort gebruiken:**
 

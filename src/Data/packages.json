@@ -1,0 +1,8 @@
+{
+  "7zip":   { "type": "winget", "id": "7zip.7zip" },
+  "chrome": { "type": "winget", "id": "Google.Chrome" },
+  "npp":    { "type": "choco",  "id": "notepadplusplus" },
+  "vscode": { "type": "winget", "id": "Microsoft.VisualStudioCode" },
+  "git":    { "type": "winget", "id": "Git.Git" },
+  "pwsh7":  { "type": "winget", "id": "Microsoft.PowerShell" }
+}

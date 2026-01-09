@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Djoppie DistCtl v0.3.0 | Diepenbeek</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <img src="favicon.svg" alt="Djoppie Bot" class="paw-icon">
+          <h1>Djoppie DistCtl</h1>
+        </div>
+        <p class="subtitle">v0.3.0 | Gemeente Diepenbeek</p>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+          <span id="theme-label">DARK</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Quick Actions -->
+      <section class="section">
+        <h2 class="section-title">Snel Starten</h2>
+        <div class="quick-actions">
+          <div class="action-card" onclick="showSection('computer-status')">
+            <span class="action-icon">💻</span>
+            <h3>Computer Status</h3>
+            <p>Check de status van een toestel</p>
+          </div>
+          <div class="action-card" onclick="showSection('profiles')">
+            <span class="action-icon">📦</span>
+            <h3>Profielen</h3>
+            <p>Bekijk beschikbare profielen</p>
+          </div>
+          <div class="action-card" onclick="showSection('assignments')">
+            <span class="action-icon">🔗</span>
+            <h3>Toewijzingen</h3>
+            <p>Beheer computer toewijzingen</p>
+          </div>
+          <div class="action-card" onclick="showSection('enforce')">
+            <span class="action-icon">⚡</span>
+            <h3>Enforce</h3>
+            <p>Software installeren</p>
+          </div>
+          <div class="action-card" onclick="showSection('bulk-operations')">
+            <span class="action-icon">📋</span>
+            <h3>Bulk Operaties</h3>
+            <p>Meerdere computers tegelijk</p>
+          </div>
+          <div class="action-card" onclick="showSection('monitoring')">
+            <span class="action-icon">📊</span>
+            <h3>Monitoring</h3>
+            <p>Real-time status monitoring</p>
+          </div>
+          <div class="action-card" onclick="showSection('export-center')">
+            <span class="action-icon">💾</span>
+            <h3>Export Center</h3>
+            <p>Data exporteren/importeren</p>
+          </div>
+          <div class="action-card" onclick="showSection('configuration')">
+            <span class="action-icon">⚙️</span>
+            <h3>Configuratie</h3>
+            <p>Configuratiebeheer & Overzicht</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Computer Status Section -->
+      <section id="computer-status" class="section hidden">
+        <h2 class="section-title">Computer Status</h2>
+        <div class="card">
+          <div class="form-group">
+            <label for="status-hostname">Hostnaam:</label>
+            <input type="text" id="status-hostname" placeholder="Bv: PC-0123">
+            <button onclick="checkStatus()" class="btn btn-primary">Status Controleren</button>
+          </div>
+          <div id="status-result" class="result-area"></div>
+        </div>
+      </section>
+
+      <!-- Profiles Section -->
+      <section id="profiles" class="section hidden">
+        <h2 class="section-title">Beschikbare Profielen</h2>
+        <div class="card">
+          <button onclick="loadProfiles()" class="btn btn-primary">Profielen Laden</button>
+          <div id="profiles-result" class="result-area"></div>
+        </div>
+      </section>
+
+      <!-- Assignments Section -->
+      <section id="assignments" class="section hidden">
+        <h2 class="section-title">Toewijzingen Beheren</h2>
+        <div class="card">
+          <h3>Toewijzingen Bekijken</h3>
+          <div class="form-group">
+            <label for="view-hostname">Hostnaam:</label>
+            <input type="text" id="view-hostname" placeholder="Bv: PC-0123">
+            <button onclick="viewAssignments()" class="btn btn-secondary">Bekijken</button>
+          </div>
+          <div id="assignments-result" class="result-area"></div>
+        </div>
+
+        <div class="card">
+          <h3>Profiel Toewijzen</h3>
+          <div class="form-group">
+            <label for="assign-hostname">Hostnaam:</label>
+            <input type="text" id="assign-hostname" placeholder="Bv: PC-0123">
+          </div>
+          <div class="form-group">
+            <label for="assign-profile">Profiel:</label>
+            <input type="text" id="assign-profile" placeholder="Bv: Core-Client">
+          </div>
+          <button onclick="assignProfile()" class="btn btn-success">Toewijzen</button>
+          <button onclick="unassignProfile()" class="btn btn-danger">Verwijderen</button>
+        </div>
+      </section>
+
+      <!-- Enforce Section -->
+      <section id="enforce" class="section hidden">
+        <h2 class="section-title">Software Installeren (Enforce)</h2>
+        <div class="card">
+          <div class="alert alert-warning">
+            <strong>Let op:</strong> Dit installeert alle software van toegewezen profielen op het doeltoestel.
+          </div>
+          <div class="form-group">
+            <label for="enforce-hostname">Hostnaam:</label>
+            <input type="text" id="enforce-hostname" placeholder="Bv: PC-0123">
+            <button onclick="enforceProfile()" class="btn btn-primary">Enforce Starten</button>
+          </div>
+          <div id="enforce-result" class="result-area"></div>
+        </div>
+      </section>
+
+      <!-- Software Inventory Section -->
+      <section class="section">
+        <h2 class="section-title">Software Inventaris</h2>
+        <div class="card">
+          <div class="form-group">
+            <label for="software-hostname">Hostnaam:</label>
+            <input type="text" id="software-hostname" placeholder="Bv: PC-0123">
+            <button onclick="getSoftware()" class="btn btn-primary">Software Laden</button>
+            <button onclick="exportSoftware()" class="btn btn-secondary">Exporteer CSV</button>
+          </div>
+          <div id="software-result" class="result-area"></div>
+        </div>
+      </section>
+
+      <!-- Bulk Operations Section -->
+      <section id="bulk-operations" class="section hidden">
+        <h2 class="section-title">Bulk Operaties</h2>
+
+        <div class="card">
+          <h3>Targets Invoeren</h3>
+          <div class="form-group">
+            <label for="bulk-targets">Hostnames (één per regel):</label>
+            <textarea id="bulk-targets" rows="8" placeholder="PC-0123&#10;PC-0124&#10;PC-0125"></textarea>
+          </div>
+          <div class="button-group">
+            <button onclick="loadTargetsFromFile()" class="btn btn-secondary">📁 Laad uit bestand</button>
+            <button onclick="clearBulkTargets()" class="btn btn-secondary">🗑️ Wissen</button>
+          </div>
+          <input type="file" id="bulk-file-input" accept=".txt" style="display:none" onchange="handleFileSelect(event)">
+        </div>
+
+        <div class="card">
+          <h3>Bulk Actie Selecteren</h3>
+          <div class="form-group">
+            <label>Kies actie:</label>
+            <div class="button-group">
+              <button onclick="bulkCheckStatus()" class="btn btn-primary">📊 Status Check</button>
+              <button onclick="bulkEnforce()" class="btn btn-success">⚡ Bulk Enforce</button>
+              <button onclick="bulkGetSoftware()" class="btn btn-secondary">💻 Software Inventaris</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bulk-throttle">Throttle (gelijktijdige acties):</label>
+            <input type="number" id="bulk-throttle" value="5" min="1" max="20" style="width: 100px;">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Bulk Resultaten</h3>
+          <div class="bulk-progress" id="bulk-progress" style="display:none;">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p id="progress-text">0 / 0 voltooid</p>
+          </div>
+          <div id="bulk-result" class="result-area"></div>
+          <button onclick="exportBulkResults()" class="btn btn-secondary" id="export-bulk-btn" style="display:none;">📥 Exporteer Resultaten</button>
+        </div>
+      </section>
+
+      <!-- Real-time Monitoring Section -->
+      <section id="monitoring" class="section hidden">
+        <h2 class="section-title">Real-time Monitoring</h2>
+
+        <div class="card">
+          <h3>Monitoring Configuratie</h3>
+          <div class="form-group">
+            <label for="monitor-targets">Hostnames om te monitoren (één per regel):</label>
+            <textarea id="monitor-targets" rows="5" placeholder="PC-0123&#10;PC-0124&#10;PC-0125"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="monitor-interval">Refresh interval (seconden):</label>
+            <input type="number" id="monitor-interval" value="30" min="10" max="300" style="width: 100px;">
+          </div>
+          <div class="button-group">
+            <button onclick="startMonitoring()" class="btn btn-success" id="start-monitor-btn">▶️ Start Monitoring</button>
+            <button onclick="stopMonitoring()" class="btn btn-danger" id="stop-monitor-btn" style="display:none;">⏸️ Stop Monitoring</button>
+            <button onclick="refreshMonitoring()" class="btn btn-secondary">🔄 Handmatig Verversen</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Status Dashboard</h3>
+          <div id="monitoring-stats" class="monitoring-stats"></div>
+          <div id="monitoring-result" class="result-area"></div>
+        </div>
+      </section>
+
+      <!-- Export Center Section -->
+      <section id="export-center" class="section hidden">
+        <h2 class="section-title">Export Center</h2>
+
+        <div class="card">
+          <h3>Export Opties</h3>
+          <p>Exporteer data uit verschillende secties:</p>
+
+          <div class="export-options">
+            <div class="export-card">
+              <h4>📦 Profielen</h4>
+              <p>Exporteer alle profielen en hun packages</p>
+              <button onclick="exportProfiles('json')" class="btn btn-primary">JSON</button>
+              <button onclick="exportProfiles('csv')" class="btn btn-secondary">CSV</button>
+            </div>
+
+            <div class="export-card">
+              <h4>🔗 Toewijzingen</h4>
+              <p>Exporteer alle computer-profiel toewijzingen</p>
+              <button onclick="exportAssignments('json')" class="btn btn-primary">JSON</button>
+              <button onclick="exportAssignments('csv')" class="btn btn-secondary">CSV</button>
+            </div>
+
+            <div class="export-card">
+              <h4>📊 Monitoring Data</h4>
+              <p>Exporteer huidige monitoring resultaten</p>
+              <button onclick="exportMonitoring('json')" class="btn btn-primary">JSON</button>
+              <button onclick="exportMonitoring('csv')" class="btn btn-secondary">CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Import Data</h3>
+          <div class="alert alert-warning">
+            <strong>Let op:</strong> Import overschrijft bestaande data!
+          </div>
+          <div class="form-group">
+            <label for="import-file">Selecteer JSON bestand:</label>
+            <input type="file" id="import-file" accept=".json">
+            <button onclick="importData()" class="btn btn-primary">Import Starten</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Configuration Management Section -->
+      <section id="configuration" class="section hidden">
+        <h2 class="section-title">Configuratiebeheer</h2>
+
+        <!-- Configuration Navigation Tabs -->
+        <div class="config-tabs">
+          <button class="config-tab active" onclick="showConfigTab('profiles-overview')">Profiel Overzicht</button>
+          <button class="config-tab" onclick="showConfigTab('endpoint-assignments')">Endpoint Toewijzingen</button>
+          <button class="config-tab" onclick="showConfigTab('collections')">Software Collecties</button>
+          <button class="config-tab" onclick="showConfigTab('policies')">Beleid & GPO</button>
+          <button class="config-tab" onclick="showConfigTab('compliance')">Compliance Dashboard</button>
+        </div>
+
+        <!-- Profiles Overview Tab -->
+        <div id="profiles-overview" class="config-content active">
+          <div class="card">
+            <h3>Profiel Overzicht</h3>
+            <div class="button-group">
+              <button onclick="loadProfilesOverview()" class="btn btn-primary">Overzicht Laden</button>
+              <button onclick="exportProfilesConfig('json')" class="btn btn-secondary">Exporteer JSON</button>
+              <button onclick="exportProfilesConfig('csv')" class="btn btn-secondary">Exporteer CSV</button>
+            </div>
+            <div id="profiles-overview-result" class="result-area"></div>
+          </div>
+        </div>
+
+        <!-- Endpoint Assignments Tab -->
+        <div id="endpoint-assignments" class="config-content">
+          <div class="card">
+            <h3>Endpoint Toewijzingen Matrix</h3>
+            <div class="form-group">
+              <label>Filter Opties:</label>
+              <div class="button-group">
+                <button onclick="loadEndpointAssignments('all')" class="btn btn-primary">Alle Endpoints</button>
+                <button onclick="loadEndpointAssignments('assigned')" class="btn btn-secondary">Alleen Toegewezen</button>
+                <button onclick="loadEndpointAssignments('unassigned')" class="btn btn-secondary">Niet Toegewezen</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="endpoint-search">Zoek Endpoint:</label>
+              <input type="text" id="endpoint-search" placeholder="Filter op hostnaam..." onkeyup="filterEndpoints()">
+            </div>
+            <div id="endpoint-assignments-result" class="result-area"></div>
+          </div>
+
+          <div class="card">
+            <h3>Snelle Toewijzing</h3>
+            <div class="form-group">
+              <label for="quick-assign-endpoint">Endpoint:</label>
+              <input type="text" id="quick-assign-endpoint" placeholder="Bv: PC-0123">
+            </div>
+            <div class="form-group">
+              <label for="quick-assign-profiles">Profielen (komma gescheiden):</label>
+              <input type="text" id="quick-assign-profiles" placeholder="Bv: Core-Client, IT-Tools">
+            </div>
+            <div class="button-group">
+              <button onclick="quickAssignProfiles()" class="btn btn-success">Toewijzen</button>
+              <button onclick="clearAllAssignments()" class="btn btn-danger">Alle Wissen</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Software Collections Tab -->
+        <div id="collections" class="config-content">
+          <div class="card">
+            <h3>Software Collecties</h3>
+            <p class="config-description">
+              Groepeer software in herbruikbare bundels georganiseerd per doel (IT-Tools, Office, Development, etc.)
+            </p>
+            <button onclick="loadCollections()" class="btn btn-primary">Collecties Laden</button>
+            <div id="collections-result" class="result-area"></div>
+          </div>
+
+          <div class="card">
+            <h3>Collectie Details</h3>
+            <div class="form-group">
+              <label for="collection-select">Selecteer Collectie:</label>
+              <select id="collection-select" onchange="viewCollectionDetails()">
+                <option value="">-- Kies een collectie --</option>
+              </select>
+            </div>
+            <div id="collection-details-result" class="result-area"></div>
+          </div>
+        </div>
+
+        <!-- Policies Tab -->
+        <div id="policies" class="config-content">
+          <div class="card">
+            <h3>Beleid & Configuraties (GPO-stijl)</h3>
+            <p class="config-description">
+              Overzicht van beleidsregels en configuraties die van toepassing zijn op endpoints.
+              Georganiseerd naar categorie: Security, Software Restriction, User Configuration, etc.
+            </p>
+            <div class="button-group">
+              <button onclick="loadPolicies('all')" class="btn btn-primary">Alle Beleidsregels</button>
+              <button onclick="loadPolicies('enabled')" class="btn btn-secondary">Alleen Actief</button>
+              <button onclick="loadPolicies('high')" class="btn btn-secondary">Hoge Prioriteit</button>
+            </div>
+            <div id="policies-result" class="result-area"></div>
+          </div>
+
+          <div class="card">
+            <h3>Beleid Details</h3>
+            <div class="form-group">
+              <label for="policy-select">Selecteer Beleid:</label>
+              <select id="policy-select" onchange="viewPolicyDetails()">
+                <option value="">-- Kies een beleid --</option>
+              </select>
+            </div>
+            <div id="policy-details-result" class="result-area"></div>
+          </div>
+
+          <div class="card">
+            <h3>Computergroepen</h3>
+            <button onclick="loadComputerGroups()" class="btn btn-primary">Groepen Laden</button>
+            <div id="groups-result" class="result-area"></div>
+          </div>
+        </div>
+
+        <!-- Compliance Dashboard Tab -->
+        <div id="compliance" class="config-content">
+          <div class="card">
+            <h3>Compliance Dashboard</h3>
+            <p class="config-description">
+              Overzicht van compliance status voor alle endpoints en beleidsregels.
+            </p>
+            <button onclick="loadComplianceDashboard()" class="btn btn-primary">Dashboard Laden</button>
+            <div id="compliance-stats" class="config-stats"></div>
+            <div id="compliance-result" class="result-area"></div>
+          </div>
+
+          <div class="card">
+            <h3>Non-Compliant Endpoints</h3>
+            <button onclick="loadNonCompliantEndpoints()" class="btn btn-danger">Toon Problemen</button>
+            <div id="noncompliant-result" class="result-area"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>$ djoppie-distctl --version => v0.3.0</p>
+      <p>Gemeente Diepenbeek IT | Software Distribution Control System</p>
+      <p>[MODULES] status | profiles | assign | enforce | bulk | monitor | export | config</p>
+    </footer>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="loading-overlay hidden">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <svg viewBox="0 0 384 384" class="djoppie-loader">
+          <!-- Outer ring -->
+          <circle cx="192" cy="192" r="180" fill="none" stroke="#E07B28" stroke-width="24" class="logo-ring-outer"/>
+          <!-- Inner ring -->
+          <circle cx="192" cy="192" r="140" fill="none" stroke="#E07B28" stroke-width="16" class="logo-ring-inner"/>
+          <!-- Robot head -->
+          <rect x="122" y="140" width="140" height="80" rx="40" fill="#E07B28" class="logo-head"/>
+          <!-- Left eye -->
+          <circle cx="160" cy="180" r="18" fill="white" class="logo-eye-left"/>
+          <!-- Right eye -->
+          <circle cx="224" cy="180" r="18" fill="white" class="logo-eye-right"/>
+          <!-- Left ear/headphone -->
+          <circle cx="100" cy="180" r="24" fill="none" stroke="#E07B28" stroke-width="12" class="logo-ear-left"/>
+          <!-- Right ear/headphone -->
+          <circle cx="284" cy="180" r="24" fill="none" stroke="#E07B28" stroke-width="12" class="logo-ear-right"/>
+        </svg>
+      </div>
+      <div class="loading-text">
+        <p id="loading-message">[EXEC] Processing request...</p>
+        <div class="loading-dots">
+          <span>.</span><span>.</span><span>.</span>
+        </div>
+      </div>
+      <div id="loading-progress" class="progress-container hidden">
+        <div class="progress-bar-fill" id="loading-progress-fill"></div>
+        <span class="progress-text" id="loading-progress-text">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+  <script src="config-management.js"></script>
+</body>
+</html>
